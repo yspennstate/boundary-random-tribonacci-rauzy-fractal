@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\makeatletter\g@addto@macro\UrlBreaks{\do\-}\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rz}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+
+\title{The boundary of a random tribonacci Rauzy fractal}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the random substitution $1\mapsto\{12\}$, $2\mapsto\{13,31\}$, $3\mapsto\{1\}$, a variant of random tribonacci
+studied by Gohlke, Mitchell, Rust and Samuel, we compute the Hausdorff dimension of the boundary of its Rauzy fractal
+$\Rz_\vartheta$. It equals $2\log\psi/\log\lambda\approx1.2545420790$, where $\lambda$ is the tribonacci number and
+$\psi$ is the supergolden ratio, the real root of $x^3-x^2-1$. We also show that the Rauzy fractals of both
+deterministic marginals meet the boundary of $\Rz_\vartheta$, at explicit points with periodic addresses. Both proofs
+are computer-assisted: they reduce to finite computations in exact integer and rational arithmetic, which are
+distributed with the paper.
+\end{abstract}
+
+\section{Introduction}
+
+Gohlke, Mitchell, Rust and Samuel \cite{GMRS} attached a Rauzy fractal $\Rz_\vartheta$ and subtiles
+$\Rz_{\vartheta,a}$ to every compatible irreducible Pisot random substitution $\vartheta$, through the prefixes of its
+realisations, and showed that the subtiles satisfy the equations of a graph-directed iterated function system whose
+pieces may overlap \cite[Theorem~4.7]{GMRS}. Among their questions is \cite[Question~8.3]{GMRS}: what is the dimension of
+the boundary of $\Rz_\vartheta$? For deterministic Pisot substitutions this question has a classical answer through
+boundary graphs; for the tribonacci substitution the boundary dimension was computed by Ito and Kimura \cite{IK}, and
+the method was developed for general Pisot substitutions by Feng, Furukado and Ito \cite{FFI}, Sirvent \cite{Sirvent}
+and Siegel and Thuswaldner \cite{ST}.
+
+We answer Question~8.3 for the random substitution
+\[
+\vartheta\colon\ 1\mapsto\{12\},\qquad 2\mapsto\{13,31\},\qquad 3\mapsto\{1\},
+\]
+which appears in \cite{GMRS} after Question~8.6. Its two marginals are the deterministic substitutions $\eta_{13}$ and
+$\eta_{31}$ that send $2$ to $13$ and to $31$ respectively; $\eta_{13}$ is the tribonacci substitution. All three share
+the matrix
+\[
+M=\begin{pmatrix}1&1&1\\1&0&0\\0&1&0\end{pmatrix},
+\]
+whose characteristic polynomial $x^3-x^2-x-1$ has the tribonacci number $\lambda\approx1.8392867552$ as its real root.
+
+\begin{theorem}\label{thm:dim}
+The boundary of $\Rz_\vartheta$ has Hausdorff dimension
+\[
+\dim_{\mathrm H}\partial\Rz_\vartheta=\frac{2\log\psi}{\log\lambda}\approx1.2545420790,
+\]
+where $\psi\approx1.4655712319$ is the real root of $x^3-x^2-1$.
+\end{theorem}
+
+For comparison, the boundary of the tribonacci Rauzy fractal has dimension about $1.0933$ \cite{IK}. The number $\psi$
+arises as the Perron root of a strongly connected component of a boundary automaton with $29$ states, whose
+characteristic polynomial is $x^{17}P(x)$ with
+\[
+P(x)=x^{12}-5x^9-x^7+8x^6+2x^4-5x^3-x+1=(x^3-x^2-1)\,Q(x),
+\]
+\[
+Q(x)=x^9+x^8+x^7-3x^6-2x^5-2x^4+3x^3+x^2+x-1=(x-1)^2\,(x^7+3x^6+6x^5+6x^4+4x^3-x-1).
+\]
+The last factor is positive on $[1,\infty)$, since there $4x^3\ge x+1$, so the only real root of $Q$ in $[1,\infty)$
+is $1$ and the largest real root of $P$ is $\psi$.
+
+The same paragraph of \cite{GMRS} remarks that both marginals seem to produce Rauzy fractals that intersect the boundary
+of $\Rz_\vartheta$, and illustrates this in \cite[Figure~4]{GMRS}. The second result confirms this. In the complex
+coordinate introduced in Section~\ref{sec:setting}, let $\alpha$ be the root of $x^3-x^2-x-1$ with positive imaginary
+part.
+
+\begin{theorem}\label{thm:contact}
+The point $p_{13}=\alpha^2/(1-\alpha^3)$ lies in $\Rz_{\eta_{13}}\cap\partial\Rz_\vartheta$, and the point
+$p_{31}=\alpha^{-1}-1$ lies in $\Rz_{\eta_{31}}\cap\partial\Rz_\vartheta$.
+\end{theorem}
+
+Both proofs rest on finite computations. For Theorem~\ref{thm:contact} the computation encloses the subtiles in
+rectangles and follows a finite set of exterior points; for Theorem~\ref{thm:dim} it builds a finite automaton that
+compares deterministic cells with random ones. All arithmetic in the certificates is exact, in integers and rationals;
+the real root $\lambda$ enters only through a rational enclosure whose endpoints are certified by the signs of the cubic.
+
+Section~\ref{sec:setting} sets up the complex coordinate and the digit graph of the three substitutions.
+Section~\ref{sec:contact} proves Theorem~\ref{thm:contact}. Section~\ref{sec:automaton} builds the automaton that
+compares cells of the tribonacci marginal with cells of $\vartheta$ and characterises the boundary through it, and
+Section~\ref{sec:dim} counts its paths to prove Theorem~\ref{thm:dim}. Section~\ref{sec:open} collects open
+problems.
+
+\section{Setting and complex coordinates}\label{sec:setting}
+
+The product of the roots of $x^3-x^2-x-1$ is $1$, so $|\alpha|=\lambda^{-1/2}<1$. Let $V$ be the contracting plane of $M$
+and $\pi$ the projection onto $V$ along the eigenline of $\lambda$. For a word $u$ let $\Phi(u)\in\Z^3$ count its
+letters. A letter is eligible for a substitution $\sigma$ if, for a fixed letter $c$, it is the first letter of a
+realisation of $\sigma^n(c)$ for arbitrarily large $n$. Following \cite[Definition~4.1]{GMRS}, the subtile
+$\Rz_{\sigma,a}$ is the closure of the points $\pi\Phi(u)$ over the words $u$ such that $ua$ is a prefix of a realisation
+of $\sigma^n(b)$ with $b$ eligible, and $\Rz_\sigma=\bigcup_a\Rz_{\sigma,a}$. The same definition applies to $\vartheta$
+and to its two marginals.
+
+The row vector $L=(1,\alpha-1,\alpha^{-1})$ satisfies $LM=\alpha L$, since $\alpha^3=\alpha^2+\alpha+1$. It vanishes on
+the eigenline of $\lambda$, and as a real-linear map $\R^3\to\C$ it has rank two because $1$ and $\alpha-1$ are
+linearly independent over $\R$. It therefore identifies $V$ with $\C$, with $L\pi=L$. From now on the fractals are
+regarded as subsets of $\C$ through this identification, which preserves boundaries and Hausdorff dimension.
+
+\begin{lemma}\label{lem:graph}
+In the complex coordinate, $\Rz_{\sigma,a}$ is the set of sums $\sum_{j\ge0}\alpha^jd_j$ along the infinite paths
+starting at $a$ in the following graph, using the edges that belong to $\sigma$; for $\vartheta$ all seven edges are
+used.
+\[
+\begin{array}{c|c|c}
+\text{child}\to\text{parent}&\text{digit}&\text{substitution}\\\hline
+1\to1&0&\text{all}\\
+2\to1&1&\text{all}\\
+1\to2&0&\eta_{13},\ \vartheta\\
+3\to2&1&\eta_{13},\ \vartheta\\
+3\to2&0&\eta_{31},\ \vartheta\\
+1\to2&\alpha^{-1}&\eta_{31},\ \vartheta\\
+1\to3&0&\text{all}
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+The images of $1$ and $3$ begin with $1$, and the images of $2$ begin with $1$ or $3$, so from the second level on every
+expansion begins with $1$, and $1$ is the only eligible letter. Mark the occurrence of the last letter $a$ of a prefix
+$ua$ and follow its ancestors. A step from a letter to the letter whose image contains it contributes the count vector
+$v$ of the part of that image before it, and $L\Phi(v)$ is the digit in the table. The identity $LM=\alpha L$ turns the
+expansions of the earlier parts into successive powers of $\alpha$, so $L\Phi(u)$ is the finite sum of
+$\alpha^jd_j$ along the path from $a$ up to the root. Conversely, along a finite path ending at $1$ one can choose
+the indicated image at each ancestor of the marked letter and anything at the other occurrences, which produces a
+prefix with that sum. Paths ending at $1$ extend by the loop $1\to1$ of digit $0$, and every finite piece of an infinite
+path extends to a path ending at $1$ by at most two further edges. Since the digits are bounded and $|\alpha|<1$, the
+sums converge uniformly, and the set of infinite paths from $a$ is compact; its image is the closure in the definition.
+\end{proof}
+
+Equivalently, writing $U_a$ for $\Rz_{\sigma,a}$ and letting $(b,d)$ run over the edges $a\to b$ with digit $d$,
+\begin{equation}\label{eq:gifs}
+U_a=\bigcup_{(b,d)}\bigl(d+\alpha U_b\bigr).
+\end{equation}
+Every point of $U_a$ is within $\sum_{j\ge0}|\alpha|^j\max|d|<6$ of $0$, since $|\alpha|<3/4$ and
+$|\alpha^{-1}|<3/2$.
+
+\section{Contact with the marginals}\label{sec:contact}
+
+\begin{lemma}\label{lem:rect}
+The random subtiles $\Rz_{\vartheta,a}$ lie in the rectangles $B_a=I_a\times iJ_a$ given by
+\[
+\begin{array}{c|c|c}
+a&I_a&J_a\\\hline
+1&[-1.90,1.45]&[-1.15,1.75]\\
+2&[0.10,2.45]&[-1.15,1.15]\\
+3&[-1.10,1.60]&[-0.05,1.75]
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+The root $\lambda$ lies in $[1.839286755214,1.839286755215]$, as the signs of the cubic at the endpoints show. With
+$x=(1-\lambda)/2$ and $y=(1/\lambda-x^2)^{1/2}$ one has $\alpha=x+iy$, and squaring the endpoints gives
+$y\in[0.606290729206,0.606290729209]$. Write $[w]$ for the interval evaluation of a polynomial $w$ at these enclosures,
+using $\alpha^{-1}=\alpha^2-\alpha-1$. For each $a$ put $C_{24,a}=\{0\}$ and, for $j=23,\dots,0$, let $C_{j,a}$ be the
+smallest axis-parallel rectangle containing $[\alpha^j][d]+C_{j+1,b}$ for all edges $a\to b$ of digit $d$. By
+Lemma~\ref{lem:graph} every point of $\Rz_{\vartheta,a}$ is within $T=6(3/4)^{24}$ of $C_{0,a}$, and the computation
+gives $C_{0,a}+[-T,T]^2\subseteq B_a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contact}]
+The periodic paths $1\to1\to2\to1\to\cdots$ with digits $0,0,1$ repeated and $1\to2\to1\to1\to\cdots$ with digits
+$\alpha^{-1},1,0$ repeated use only edges of $\eta_{13}$ and of $\eta_{31}$ respectively. Their sums are
+$\alpha^2/(1-\alpha^3)=p_{13}$ and $(\alpha^{-1}+\alpha)/(1-\alpha^3)=\alpha^{-1}-1=p_{31}$, the last equality being
+$\alpha^3=\alpha^2+\alpha+1$ again. So $p_{13}\in\Rz_{\eta_{13}}$ and $p_{31}\in\Rz_{\eta_{31}}$, and both points lie in
+$\Rz_\vartheta$ since its graph contains the graphs of the marginals.
+
+Fix one of the two periodic digit sequences $(e_j)_{j\ge0}$ and let $z_j=\sum_{i\ge0}\alpha^ie_{j+i}$ be its tail at
+depth $j$; thus $z_0$ is $p_{13}$ or $p_{31}$, and $z_{j+3}=z_j$. For $n\ge1$ put $q_n=z_0-\eps\alpha^n$ with
+$\eps=1/5$. Suppose $q_n$ is the sum along an infinite path of $\vartheta$ with digits $d_j$. At depth $j\le n$ the
+remaining sum equals $z_j+t_j-\eps\alpha^{n-j}$, where $t_0=0$ and $t_{j+1}=(t_j+e_j-d_j)/\alpha$, and if the path is at
+state $a$ there, this remaining sum lies in $\Rz_{\vartheta,a}\subseteq B_a$. Since $|\eps\alpha^{n-j}|\le\eps$, every
+pair $(a,t_j)$ that occurs satisfies $z_j+t_j\in B_a+[-\eps,\eps]^2$.
+
+Start from the three pairs $(a,0)$ at depth $0$ and, at each step, follow all edges of $\vartheta$ and discard the
+pairs that violate this condition. Writing $(r,s,u)$ for $r+s\alpha+u\alpha^2$ with rational $r,s,u$, division by
+$\alpha$ sends $(r,s,u)$ to $(s-r,u-r,r)$, so the offsets $t_j$ are computed exactly; the tails are
+\[
+\begin{array}{c|c|c|c}
+&z_0&z_1&z_2\\\hline
+p_{13}&(-1/2,-1,1/2)&(-1/2,1,-1/2)&(3/2,0,-1/2)\\
+p_{31}&(-2,-1,1)&(1,1,-1)&(1,-1,0).
+\end{array}
+\]
+The surviving states are the following, and every surviving offset is $0$:
+\[
+\begin{array}{c|c|c}
+j&p_{13}&p_{31}\\\hline
+0&1,2,3&1,2,3\\
+1&1,3&2\\
+2&1,2,3&1\\
+3&1&1\\
+4&1,3&2
+\end{array}
+\]
+The rule depends on $j$ only through $j\bmod3$, and depths $1$ and $4$ agree, so the survivors at depth $n=3k+1$ are
+those of depth $1$ for every $k\ge0$. At depth $n$ the remaining sum is $z_1-\eps$ in each surviving state. Continuing
+from there with the rectangles $B_a$ themselves and the update $w\mapsto(w-d)/\alpha$ gives the pairs
+\[
+\begin{array}{c|l|l}
+r&p_{13}&p_{31}\\\hline
+0&(1,(-7/10,1,-1/2)),\ (3,(-7/10,1,-1/2))&(2,(4/5,1,-1))\\
+1&(2,(17/10,1/5,-7/10))&\text{none}\\
+2&\text{none}&\text{none}
+\end{array}
+\]
+after $r$ further steps. Hence no path of $\vartheta$ has sum $q_{3k+1}$, that is, $q_{3k+1}\notin\Rz_\vartheta$. Since
+$q_{3k+1}\to z_0$, the point $z_0$ lies on the boundary of $\Rz_\vartheta$.
+\end{proof}
+
+\section{A boundary automaton}\label{sec:automaton}
+
+Write $T_a$ for the subtiles of the marginal $\eta_{13}$ and $K_a$ for those of $\vartheta$, with $T=\bigcup_aT_a$ and
+$K=\bigcup_aK_a=\Rz_\vartheta$. A deterministic path of length $n$ from a root ending at the letter $a$, with digit sum
+$s$, gives the cell $s+\alpha^nT_a$; random paths give cells $s'+\alpha^nK_b$ in the same way. By~\eqref{eq:gifs} each
+cell is the union of its children.
+
+\begin{lemma}\label{lem:cover}
+Let $\Lambda=\{L v: v\in\Z^3,\ v_1+v_2+v_3=0\}$. Then $\Lambda$ is a lattice in $\C$, $\C=\bigcup_{t\in\Lambda}(t+T)$,
+every $T_a$ has nonempty interior, and two distinct cells of the same depth inside one translate $t+T$ have disjoint
+interiors.
+\end{lemma}
+
+\begin{proof}
+The map $L$ is injective on the plane $v_1+v_2+v_3=0$, so $\Lambda$ is a lattice. The prefixes of the fixed point of
+$\eta_{13}$ have every length $n$, and the class of the prefix of length $n$ in $\C/\Lambda$ is $nL(e_1)$. The real
+coordinates of $L(e_1)$ in a basis of $\Lambda$, together with $1$, are linearly independent over $\mathbb Q$ because
+$\lambda$ is a cubic irrational, so these classes are dense in the torus by Kronecker's theorem. As $T$ is compact its
+image is the whole torus, which gives the covering. By the Baire category theorem some $T_a$ has interior, and every
+$T_a$ does by~\eqref{eq:gifs} and the strong connectivity of the graph of $\eta_{13}$. For the vector $m$ of areas,
+\eqref{eq:gifs} gives $m\le|\alpha|^2Mm=\lambda^{-1}Mm$ entrywise; pairing with a positive left Perron vector of $M$
+forces equality, so the pieces in~\eqref{eq:gifs} for $\eta_{13}$ meet in sets of measure zero. Two distinct cells of
+the same depth inside one translate first differ at some edge, and the pieces there have disjoint interiors.
+\end{proof}
+
+Only finitely many translates $t+T$ meet $K$, because both sets lie within $6$ of $0$; a direct estimate shows that
+$t=L(m_0,n_0,-m_0-n_0)$ with $|m_0|,|n_0|\le100$ covers all of them.
+
+To compare a deterministic cell $s+\alpha^nT_a$ with a random cell $s'+\alpha^nK_b$, write
+$s'-s=\alpha^nL(v)$ with $v\in\Z^3$; the vector $v$ is the normalised offset. If the deterministic child uses an edge of
+digit vector $p$ and the random child an edge of digit vector $p'$ (so that the digits are $L(p)$ and $L(p')$), the
+offset of the children is
+\begin{equation}\label{eq:offset}
+v'=M^{-1}(v+p'-p),\qquad M^{-1}(r,s,u)=(s,u,r-s-u).
+\end{equation}
+A pair can only intersect if $L(v)\in T_a-K_b$. A pair $(b,v)$ is called admissible for $a$ if $\max_j|v_j|\le2000$ and,
+for each of the eight directions
+\[
+(u,w)\in\{(1,0),(0,1),(1,1),(1,-1),(1,2),(1,-2),(2,1),(2,-1)\},
+\]
+the value of
+$F_{u,w}(z)=2(u\operatorname{Re}z+w\operatorname{Im}z/\operatorname{Im}\alpha)$ at $L(v)$ lies in the interval
+$F_{u,w}(T_a)-F_{u,w}(K_b)$, enclosed by evaluating all digit sums of length $28$ and adding the tail
+$12(|u|+2|w|)(3/4)^{28}$ on each side. On $\Z^3$ these functionals are
+$2\operatorname{Re}L(r,s,u)=2r-(1+\lambda)s+(\lambda-\lambda^2)u$ and $\operatorname{Im}L(r,s,u)/\operatorname{Im}\alpha
+=s-\lambda u$, and they are evaluated with $\lambda\in[1839286755214161,1839286755214162]\cdot10^{-15}$ in integer
+arithmetic at scale $10^{30}$.
+
+The bound $2000$ loses no intersecting pair. The form $\ell(r,s,u)=r+(\lambda-1)s+\lambda^{-1}u$ satisfies
+$\ell M=\lambda\ell$, the digits have $\ell$-values in $[0,1]$, and $|\ell(v)|\le400$ for the root offsets, so
+\eqref{eq:offset} keeps $|\ell(v)|\le400$. For an intersecting pair $|\operatorname{Re}L(v)|\le12$ and
+$|\operatorname{Im}L(v)/\operatorname{Im}\alpha|\le24$; solving for the coordinates gives $|u|\le472$, $|s|\le968$
+and $|r|\le1840$.
+
+A state is a pair $(a,S)$ of a deterministic letter and a finite set $S$ of admissible pairs $(b,v)$. The roots are the
+states $(a,S)$ with $S$ the admissible pairs of offset $(m_0,n_0,-m_0-n_0)$, $|m_0|,|n_0|\le100$, when $S$ is nonempty.
+A state has one successor for each edge of $\eta_{13}$ out of $a$: its letter is the parent letter, and its set consists
+of the admissible pairs obtained from~\eqref{eq:offset} over all random edges out of the letters $b$. Identical states
+are identified, so the automaton is finite.
+
+\begin{lemma}\label{lem:boundary}
+A reachable state represents a cell contained in $K$ if and only if no state with empty set is reachable from it. The
+boundary $\partial K$ consists of the limits of the paths from roots whose states have nonempty sets and from each of
+which a state with empty set is reachable.
+\end{lemma}
+
+\begin{proof}
+A pair of cells that intersect stays admissible at every step, since a common point lies in all their ancestors; so a
+state with empty set represents a cell disjoint from $K$. If a state keeps an admissible pair, its normalised offset
+lies in a fixed finite box and both normalised subtiles have radius at most $6$, so every point of its deterministic
+cell is within $Cr^n$ of $K$, where $r=|\alpha|$ and $C$ is a constant. If a cell contains a point outside $K$, follow
+the cells containing that point; its distance to $K$ is positive and eventually exceeds $Cr^n$, so an empty state is
+reached. This proves the first assertion.
+
+Along a path of the stated kind the cells shrink to a point, which lies in $K$ by the $Cr^n$ estimate and is a limit of
+points outside $K$ by the first assertion; so it is a boundary point. Conversely, take points outside $K$ converging to
+a point of $\partial K$. As only finitely many translates of $T$ are involved, infinitely many of the points lie in one
+deterministic root cell, which contains the limit and meets $K$. At each depth choose a child containing infinitely
+many of the remaining points; each chosen cell contains the limit and points outside $K$, so it has an admissible pair
+and, by the first assertion, reaches an empty state. These cells form the required path.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:dim}}\label{sec:dim}
+
+Keep the reachable states with nonempty set from which a state with empty set is reachable, and restrict to the states
+reachable from the roots inside this subgraph. The computation gives the following counts: $121{,}203$ root candidates
+with $14$ distinct nonempty roots; $112$ reachable states; $67$ states with nonempty set from which no empty state is
+reachable; $42$ states in the restricted graph; and exactly one strongly connected component containing a cycle, with
+$29$ states and $47$ internal edges. The adjacency matrix $B$ of that component has characteristic polynomial
+$x^{17}P(x)$, computed by Newton's identities from the traces of the powers of $B$ and confirmed as a fraction-free
+determinant at $30$ integer points. Its Perron root $\rho$ is the largest real root of $P$, which is $\psi$ by the
+factorisation in the introduction. Every other strongly connected component is a single state without a loop.
+
+\emph{Upper bound.} By Lemma~\ref{lem:boundary} every point of $\partial K$ lies, at every depth $n$, in the cell of a
+path of length $n$ in the restricted graph. Distinct paths are distinct deterministic cells, because a state is
+determined by the deterministic path that leads to it. Splitting a path into its pieces inside strongly connected
+components, between which the graph is acyclic, the number of paths of length $n$ is at most a polynomial in $n$ times
+$\rho^n$. Each cell has diameter at most $12r^n$. For $s>s_0=\log\rho/(-\log r)$ the sum of the $s$-th powers of the
+diameters tends to zero, so $\dim_{\mathrm H}\partial K\le s_0$.
+
+\emph{Lower bound.} Fix a path from a root into the cyclic component. With $u$ a positive right Perron vector of $B$,
+give each edge $i\to j$ of the component the probability $u_j/(\rho u_i)$, and continue the fixed path at random. The
+probability of each cylinder of length $n$ inside the component is at most a constant times $\rho^{-n}$. In each $T_a$
+fix a disc of positive radius in its interior; scaled to depth $n$ these discs have radius at least $cr^n$, and for
+cells inside one root cell they are pairwise disjoint by Lemma~\ref{lem:cover}. A ball of radius $r^n$ therefore meets
+at most a bounded number of cells of depth $n$, as their discs lie in a ball of radius $13r^n$ about its centre. So the
+image measure gives every ball of radius $r^n$ mass at most a constant times $\rho^{-n}=(r^n)^{s_0}$, and it is
+supported on $\partial K$ by Lemma~\ref{lem:boundary}. The mass distribution principle gives
+$\dim_{\mathrm H}\partial K\ge s_0$.
+
+Since $r=\lambda^{-1/2}$, we get $s_0=2\log\rho/\log\lambda=2\log\psi/\log\lambda$. The rational enclosure
+\[
+1.465571231876\le\rho\le1.465571231877,
+\]
+obtained from the ratios of $B^{1201}\mathbf 1$ to $B^{1200}\mathbf 1$ and a
+positive left Perron vector, places $s_0$ in $[1.254542078981104,1.254542078981106]$. \qed
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Other random substitutions.} The automaton of Section~\ref{sec:automaton} can be built for any compatible
+irreducible Pisot random substitution with a deterministic marginal whose subtiles tile, and its spectral radius then
+bounds the boundary dimension from above. The lower bound used here needs a marginal whose cells have disjoint interiors
+and an automaton with a cyclic component that carries the boundary; for which random substitutions does the automaton
+give the exact dimension, and is the answer always the logarithm of an algebraic number of controlled degree?
+\item \emph{Why the supergolden ratio.} The polynomial $P$ factors through $x^3-x^2-1$, whose root is the Perron number
+of the substitution $1\mapsto12$, $2\mapsto3$, $3\mapsto1$. Is the boundary of $\Rz_\vartheta$ the attractor of a
+graph-directed system governed by such a substitution? The automaton is produced by a computation and its $29$ states
+are not interpreted.
+\item \emph{The random tribonacci substitution.} What is the boundary dimension for $1\mapsto\{12,21\}$,
+$2\mapsto\{13\}$, $3\mapsto\{1\}$? Its marginal $1\mapsto12$ is again the tribonacci substitution, so
+the construction of Sections~\ref{sec:automaton} and~\ref{sec:dim} can be set up with the digit sets changed. The
+offset bounds of Section~\ref{sec:automaton} and the automaton itself then have to be recomputed, and the proof above
+uses the particular shape of the automaton, a single cyclic component; there is no a priori reason for the boundary of
+the random tribonacci fractal to be carried by one component.
+\item \emph{Topology.} \cite[Question~8.4]{GMRS} asks for the topological properties of $\Rz_\vartheta$. Is
+$\Rz_\vartheta$ connected, and is it homeomorphic to a closed disc? The automaton describes where cells meet the
+complement, not which pieces of the boundary are adjacent, which is what a contact graph would record.
+\item \emph{Contact set.} Theorem~\ref{thm:contact} gives one point of each marginal on $\partial\Rz_\vartheta$. What is
+the Hausdorff dimension of $\Rz_{\eta_{13}}\cap\partial\Rz_\vartheta$? The exterior points $q_n$ approach a single
+periodic point; describing the whole intersection would need a product automaton for the marginal and the random
+substitution together.
+\end{enumerate}
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The certificates are distributed with the source files at
+\url{https://github.com/yspennstate/boundary-random-tribonacci-rauzy-fractal}. The script
+\texttt{verify\_rectangles.py} computes the rectangles of Lemma~\ref{lem:rect} and both exterior searches of the proof
+of Theorem~\ref{thm:contact} in exact rational arithmetic. The script \texttt{replay\_boundary.py} builds the automaton
+of Section~\ref{sec:automaton} with integer interval arithmetic, prints the counts and the successor table of the cyclic
+component, computes its characteristic polynomial and the rational enclosures of $\rho$ and of the dimension. The script
+\texttt{check\_marginals.py} is an independent floating-point control. All three use Python~3 and its standard library
+only; their outputs are \texttt{RECTANGLES.log}, \texttt{REPLAY.log} and \texttt{CHECK\_marginals.log}. The work used
+Math Brain~\cite{MathBrainRepo}.
+\end{sloppypar}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Question~8.3 of \cite{GMRS} and the remark following its Question~8.6 were
+taken. Four AI sessions worked on it: three OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5
+(Anthropic) session, which consulted a second Claude model acting as reviewer. One Codex session proposed and wrote the
+proof of Theorem~\ref{thm:dim} with its automaton; a second proposed and wrote the proof of Theorem~\ref{thm:contact}
+with its rectangle certificate, and also refereed the first proof, writing the exact replay of the automaton. The third
+refereed the proof of Theorem~\ref{thm:contact} with its own exact computation. The Claude session checked both proofs
+by hand, gave the factorisation of $P$, wrote the floating-point control and the present text, and formulated the open
+problems. No proof assistant was used. The human author directed and authorized the final release of this paper, stands
+behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{9}
+\bibitem{FFI}
+D.-J.~Feng, M.~Furukado and S.~Ito, \emph{Pisot substitutions and the Hausdorff dimension of boundaries of atomic
+surfaces}, Tsukuba J.\ Math.\ \textbf{30} (2006), 195--223. \url{https://doi.org/10.21099/tkbjm/1496165037}
+
+\bibitem{GMRS}
+P.~Gohlke, A.~Mitchell, D.~Rust and T.~Samuel, \emph{Rauzy fractals of random substitutions}, Adv.\ Math.\
+\textbf{485} (2026), Paper No.~110713. \url{https://doi.org/10.1016/j.aim.2025.110713}; arXiv:2401.06732.
+
+\bibitem{IK}
+S.~Ito and M.~Kimura, \emph{On Rauzy fractal}, Japan J.\ Indust.\ Appl.\ Math.\ \textbf{8} (1991), 461--486.
+\url{https://doi.org/10.1007/BF03167147}
+
+\bibitem{ST}
+A.~Siegel and J.~M.~Thuswaldner, \emph{Topological properties of Rauzy fractals}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.)
+\textbf{118} (2009). \url{https://doi.org/10.24033/msmf.430}
+
+\bibitem{Sirvent}
+V.~F.~Sirvent, \emph{Identifications and dimension of the Rauzy fractal}, Fractals \textbf{5} (1997), 281--294.
+\url{https://doi.org/10.1142/S0218348X97000279}
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}

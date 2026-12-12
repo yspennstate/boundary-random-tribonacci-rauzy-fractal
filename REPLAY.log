@@ -1,0 +1,16 @@
+memory estimate bytes: 134217728 system available bytes: 41370300416
+seed: none (exact deterministic replay)
+support depth: 28 directions: ((1, 0), (0, 1), (1, 1), (1, -1), (1, 2), (1, -2), (2, 1), (2, -1)) root box: 100 offset box: 2000
+cubic enclosure, geometric inequalities, zero/one-depth cases, offset inversion: passed
+root candidates: 121203 nonempty root copies: 14
+distinct roots, reachable, no empty descendant, retained, cyclic SCCs: (14, 112, 67, 42, 1)
+reachable empty states: 3
+largest reachable admissible coordinate: 2
+cyclic SCC size and internal edges: 29 47
+isomorphism to printed ordering: (21, 23, 14, 28, 10, 15, 27, 11, 6, 9, 16, 18, 7, 8, 20, 22, 26, 12, 1, 24, 3, 4, 17, 13, 19, 0, 2, 25, 5)
+characteristic coefficients: (1, 0, 0, -5, 0, -1, 8, 0, 2, -5, 0, -1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+fraction-free determinant agrees at 30 distinct integers
+Perron rational enclosure (lower numerator, upper numerator, denominator): (1465571231876, 1465571231877, 1000000000000)
+dimension rational enclosure (lower numerator, upper numerator, denominator): (1254542078981104, 1254542078981106, 1000000000000000)
+peak RSS KiB: 26384
+finished

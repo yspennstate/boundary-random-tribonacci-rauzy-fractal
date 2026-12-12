@@ -1,0 +1,11 @@
+Rational rectangle bounds verified at truncation depth 24. Seed: none.
+13 depth 1: states (1, 3), all offsets zero
+13 depth 2: states (1, 2, 3), all offsets zero
+13 depth 3: states (1,), all offsets zero
+13 depth 4: states (1, 3), all offsets zero
+13 perturbation survivors: [2, 1, 0]
+31 depth 1: states (2,), all offsets zero
+31 depth 2: states (1,), all offsets zero
+31 depth 3: states (1,), all offsets zero
+31 depth 4: states (2,), all offsets zero
+31 perturbation survivors: [1, 0]

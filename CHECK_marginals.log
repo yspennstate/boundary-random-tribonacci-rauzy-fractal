@@ -1,0 +1,18 @@
+alpha = -0.419643377607 + 0.606290729207 i, |alpha| = 0.737352705760
+R_1: 477538 path sums at depth 18; least margin to B_1: 0.0235 (tail bound 9.48e-02)
+R_2: 245209 path sums at depth 18; least margin to B_2: 0.0298 (tail bound 9.48e-02)
+R_3: 239500 path sums at depth 18; least margin to B_3: 0.0227 (tail bound 9.48e-02)
+p13 = -0.176100564369 + -0.860716618624 i; periodic digit sum differs by 3.3e-16
+p31 = -1.771844506346 + -1.115142508040 i; periodic digit sum differs by 5.0e-16
+every point of R_theta is within 2.143e-02 of a depth-18 path sum
+marginal 13: retained states at depths 0..4: [[1, 2, 3], [1, 3], [1, 2, 3], [1], [1, 3]]; offsets at depth 5 all zero: True
+  q_1: |q - z_0| = 1.475e-01, distance to approximated R_theta = 1.100e-01 (decisive)
+  q_4: |q - z_0| = 5.912e-02, distance to approximated R_theta = 4.453e-02 (decisive)
+  q_7: |q - z_0| = 2.370e-02, distance to approximated R_theta = 2.206e-02 (decisive)
+  q_10: |q - z_0| = 9.501e-03, distance to approximated R_theta = 1.314e-02 (within the approximation error, not decisive)
+marginal 31: retained states at depths 0..4: [[1, 2, 3], [2], [1], [1], [2]]; offsets at depth 5 all zero: True
+  q_1: |q - z_0| = 1.475e-01, distance to approximated R_theta = 1.561e-01 (decisive)
+  q_4: |q - z_0| = 5.912e-02, distance to approximated R_theta = 6.725e-02 (decisive)
+  q_7: |q - z_0| = 2.370e-02, distance to approximated R_theta = 3.114e-02 (decisive)
+  q_10: |q - z_0| = 9.501e-03, distance to approximated R_theta = 1.647e-02 (within the approximation error, not decisive)
+done
