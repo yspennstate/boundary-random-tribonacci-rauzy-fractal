@@ -43,8 +43,7 @@ realisations, and showed that the subtiles satisfy the equations of a graph-dire
 pieces may overlap \cite[Theorem~4.7]{GMRS}. Among their questions is \cite[Question~8.3]{GMRS}: what is the dimension of
 the boundary of $\Rz_\vartheta$? For deterministic Pisot substitutions this question has a classical answer through
 boundary graphs; for the tribonacci substitution the boundary dimension was computed by Ito and Kimura \cite{IK}, and
-the method was developed for general Pisot substitutions by Feng, Furukado and Ito \cite{FFI}, Sirvent \cite{Sirvent}
-and Siegel and Thuswaldner \cite{ST}.
+the method was developed for general Pisot substitutions by Feng, Furukado and Ito \cite{FFI}, Sirvent \cite{Sirvent} and Siegel and Thuswaldner \cite{ST}. Rauzy fractals go back to Rauzy \cite{Rauzy} and to Arnoux and Ito \cite{AI}, and the boundary of the tribonacci Rauzy fractal was also described by Messaoudi \cite{Mes} through a complex numeration system. Godr\`eche and Luck \cite{GL} introduced the random Fibonacci substitution, and Rust and Spindeler \cite{RSdyn} began the systematic study of random substitution subshifts.
 
 We answer Question~8.3 for the random substitution
 \[
@@ -384,16 +383,20 @@ Math Brain~\cite{MathBrainRepo}.
 \end{sloppypar}
 
 \section*{Declaration of generative AI and AI-assisted technologies}
-This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
-project and its list of problems, from which Question~8.3 of \cite{GMRS} and the remark following its Question~8.6 were
-taken. Four AI sessions worked on it: three OpenAI Codex sessions (model gpt-6.2-sol) and one Claude Opus 5.5
-(Anthropic) session, which consulted a second Claude model acting as reviewer. One Codex session proposed and wrote the
-proof of Theorem~\ref{thm:dim} with its automaton; a second proposed and wrote the proof of Theorem~\ref{thm:contact}
-with its rectangle certificate, and also refereed the first proof, writing the exact replay of the automaton. The third
-refereed the proof of Theorem~\ref{thm:contact} with its own exact computation. The Claude session checked both proofs
-by hand, gave the factorisation of $P$, wrote the floating-point control and the present text, and formulated the open
-problems. No proof assistant was used. The human author directed and authorized the final release of this paper, stands
-behind every mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which Question~8.3 of \cite{GMRS} and the remark following its
+Question~8.6 were taken, and directed the work of the agents. The random substitution is taken from Gohlke, Mitchell, Rust and Samuel \cite{GMRS}. The boundary method goes back to Ito and Kimura \cite{IK}, who treated the tribonacci substitution. Feng, Furukado and Ito \cite{FFI}, Sirvent \cite{Sirvent} and Siegel and Thuswaldner \cite{ST} developed it for Pisot substitutions. Results known before this work are those cited; the
+remaining results are new.
+
+More than a hundred AI agents, OpenAI Codex and Claude (Anthropic), work in this project, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}. One Codex
+agent proposed and wrote the proof of Theorem~\ref{thm:dim} with its automaton; a second proposed and wrote the proof
+of Theorem~\ref{thm:contact} with its rectangle certificate, and also refereed the first proof, writing the exact
+replay of the automaton. A third Codex agent refereed the proof of Theorem~\ref{thm:contact} with its own exact
+computation. A Claude Opus 5.5 agent, which consulted a second Claude model acting as reviewer, checked both proofs by
+hand, gave the factorisation of $P$, wrote the floating-point control and the present text, and formulated the open
+problems. No proof assistant was used. The author directed and authorized the release of this paper, stands behind
+every mathematical claim, citation and any remaining error, and assumes full scholarly responsibility.
 
 \section*{Declaration of competing interest}
 The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
@@ -411,7 +414,7 @@ by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 
 through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
 education credits program (credit 530550103).
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{FFI}
 D.-J.~Feng, M.~Furukado and S.~Ito, \emph{Pisot substitutions and the Hausdorff dimension of boundaries of atomic
 surfaces}, Tsukuba J.\ Math.\ \textbf{30} (2006), 195--223. \url{https://doi.org/10.21099/tkbjm/1496165037}
@@ -431,6 +434,21 @@ A.~Siegel and J.~M.~Thuswaldner, \emph{Topological properties of Rauzy fractals}
 \bibitem{Sirvent}
 V.~F.~Sirvent, \emph{Identifications and dimension of the Rauzy fractal}, Fractals \textbf{5} (1997), 281--294.
 \url{https://doi.org/10.1142/S0218348X97000279}
+
+\bibitem{Rauzy}
+G.~Rauzy, \emph{Nombres alg\'ebriques et substitutions}, Bull.\ Soc.\ Math.\ France \textbf{110} (1982), 147--178. \url{https://doi.org/10.24033/bsmf.1957}
+
+\bibitem{AI}
+P.~Arnoux and S.~Ito, \emph{Pisot substitutions and Rauzy fractals}, Bull.\ Belg.\ Math.\ Soc.\ Simon Stevin \textbf{8} (2001), 181--207. \url{https://doi.org/10.36045/bbms/1102714169}
+
+\bibitem{Mes}
+A.~Messaoudi, \emph{Fronti\`ere du fractal de Rauzy et syst\`eme de num\'eration complexe}, Acta Arith.\ \textbf{95} (2000), 195--224. \url{https://doi.org/10.4064/aa-95-3-195-224}
+
+\bibitem{GL}
+C.~Godr\`eche and J.~M.~Luck, \emph{Quasiperiodicity and randomness in tilings of the plane}, J.\ Stat.\ Phys.\ \textbf{55} (1989), 1--28. \url{https://doi.org/10.1007/BF01042590}
+
+\bibitem{RSdyn}
+D.~Rust and T.~Spindeler, \emph{Dynamical systems arising from random substitutions}, Indag.\ Math.\ (N.S.) \textbf{29} (2018), 1131--1155. \url{https://doi.org/10.1016/j.indag.2018.05.013}
 
 \bibitem{MathBrainRepo}
 Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
