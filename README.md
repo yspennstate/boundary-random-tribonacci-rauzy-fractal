@@ -18,7 +18,7 @@ distributed with the paper.
 
 ## Files
 
-- `boundary-random-tribonacci-rauzy-fractal.tex`, `boundary-random-tribonacci-rauzy-fractal.pdf`: the paper.
+- `boundary-random-tribonacci-rauzy-fractal.tex`, [`boundary-random-tribonacci-rauzy-fractal.pdf`](boundary-random-tribonacci-rauzy-fractal.pdf): the paper.
 - `verify_rectangles.py`, output `RECTANGLES.log`: the rectangles enclosing the subtiles and the two exterior searches
   for the contact theorem, in exact rational arithmetic.
 - `replay_boundary.py`, output `REPLAY.log`: the boundary automaton, its cyclic component, its characteristic
